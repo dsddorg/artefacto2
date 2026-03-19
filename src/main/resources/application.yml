@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: spring-batch-export
+
+  # ── Data Source ──────────────────────────────────────────────
+  datasource:
+    url: jdbc:postgresql://localhost:5432/batch_platform
+    driver-class-name: org.postgresql.Driver
+    username: 
+    password: 
+
+  # ── JPA / Hibernate ──────────────────────────────────────────
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # ── Spring Batch ─────────────────────────────────────────────
+  batch:
+    jdbc:
+      initialize-schema: always   # auto-create batch meta-data tables
+      table-prefix: TEST_BATCH_
+    job:
+      enabled: true                # run jobs on startup
+
+# ── Export settings ──────────────────────────────────────────────
+batch:
+  output:
+    file: output/persons-export.csv
+
+logging:
+  level:
+    root: INFO
+    com.example.batch: DEBUG
+    org.springframework.batch: INFO
